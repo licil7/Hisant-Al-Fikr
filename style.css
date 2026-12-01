@@ -1,0 +1,367 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #010b19;
+    color: #DDF7FF;
+    font-family: Tahoma, Arial, sans-serif;
+    direction: rtl;
+}
+
+button {
+    background: #176B91;
+    color: #DDF7FF;
+    border: 1px solid #75DDF5;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #2186AC;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+}
+
+.screen.active {
+    display: block;
+}
+
+#home-screen {
+    display: none;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+}
+
+#home-screen.active {
+    display: flex;
+}
+
+#home-screen h1 {
+    color: #83E5FF;
+    font-size: clamp(42px, 6vw, 76px);
+    margin-bottom: 25px;
+}
+
+#home-screen h2 {
+    font-size: clamp(30px, 4vw, 55px);
+    margin-bottom: 25px;
+}
+
+#home-screen p {
+    color: #B5DDEB;
+    font-size: clamp(18px, 2.5vw, 30px);
+    margin-bottom: 35px;
+}
+
+#start-btn {
+    padding: 15px 45px;
+    font-size: 19px;
+}
+
+.social-layout {
+    display: grid;
+    grid-template-columns: 230px minmax(300px, 650px) 280px;
+    max-width: 1400px;
+    margin: auto;
+    min-height: 100vh;
+}
+
+.sidebar {
+    padding: 25px 18px;
+    border-left: 1px solid #183B56;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sidebar h2 {
+    color: #83E5FF;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.sidebar button {
+    background: transparent;
+    border: none;
+    text-align: right;
+    font-size: 17px;
+    padding: 12px;
+    color: #DDF7FF;
+}
+
+.sidebar button:hover {
+    background: #10253C;
+}
+
+.feed {
+    border-left: 1px solid #183B56;
+    min-width: 0;
+}
+
+.feed > h2 {
+    padding: 22px;
+    border-bottom: 1px solid #183B56;
+    font-size: 23px;
+}
+
+.post-composer {
+    padding: 22px;
+    border-bottom: 1px solid #183B56;
+}
+
+.post-composer h3 {
+    margin-bottom: 15px;
+    color: #83E5FF;
+}
+
+.post-composer textarea {
+    width: 100%;
+    min-height: 85px;
+    background: #10253C;
+    border: 1px solid #183B56;
+    border-radius: 12px;
+    padding: 15px;
+    color: #DDF7FF;
+    font-family: inherit;
+    font-size: 16px;
+    resize: vertical;
+    margin-bottom: 12px;
+}
+
+#posts article {
+    padding: 22px;
+    border-bottom: 1px solid #183B56;
+    text-align: right;
+    transition: background 0.2s;
+}
+
+#posts article:hover {
+    background: #0B1C31;
+}
+
+#posts article h3 {
+    color: #DDF7FF;
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+#posts article p {
+    color: #B5DDEB;
+    font-size: 15px;
+    margin-bottom: 12px;
+    line-height: 1.8;
+}
+
+#posts article button {
+    background: transparent;
+    border: none;
+    color: #83E5FF;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.suggestions {
+    padding: 25px 18px;
+}
+
+.suggestions h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #83E5FF;
+}
+
+#accounts {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#accounts article {
+    background: #0B1C31;
+    border: 1px solid #183B56;
+    border-radius: 16px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    min-height: 180px;
+    text-align: right;
+}
+
+#accounts article h3 {
+    color: #DDF7FF;
+    font-size: 16px;
+    margin-bottom: 3px;
+}
+
+#accounts article p {
+    color: #A9C7D8;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+#accounts article button {
+    margin-top: auto;
+    align-self: flex-start;
+    padding: 7px 18px;
+    font-size: 13px;
+}
+
+#profile-screen,
+#echo-screen,
+#campaign-screen,
+#quiz-screen {
+    max-width: 950px;
+    margin: auto;
+    padding: 30px;
+}
+
+#profile-screen h2,
+#echo-screen h2,
+#campaign-screen h2,
+#quiz-screen h2 {
+    color: #83E5FF;
+    margin: 25px 0;
+}
+
+.back-btn {
+    margin-bottom: 25px;
+}
+
+#echo-result,
+#analysis-result,
+#quiz-result,
+#campaign-posts,
+#quiz-questions,
+#profile-content {
+    background: #0B1C31;
+    border: 1px solid #183B56;
+    border-radius: 18px;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+/* رسالة من الفريق */
+
+#team-message-screen.active {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    min-height: 100vh;
+    padding: 100px 24px 50px;
+    text-align: center;
+}
+
+#team-message-screen > button {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+}
+
+.team-message {
+    width: 90%;
+    max-width: 750px;
+    margin: auto;
+    padding: 45px 40px;
+    text-align: center;
+    line-height: 2.2;
+    background: #0B1C31;
+    border: 1px solid #75DDF5;
+    border-radius: 20px;
+}
+
+.team-message h2 {
+    color: #83E5FF;
+    font-size: 30px;
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.team-message h3 {
+    color: #83E5FF;
+    font-size: 20px;
+    margin: 30px 0;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.team-message p {
+    color: #DDF7FF;
+    font-size: 17px;
+    margin: 25px 0;
+    text-align: center;
+    line-height: 2.2;
+}
+
+/* الشاشات المتوسطة */
+
+@media (max-width: 950px) {
+    .social-layout {
+        grid-template-columns: 170px minmax(0, 1fr);
+    }
+
+    .suggestions {
+        display: none;
+    }
+}
+
+/* الهواتف */
+
+@media (max-width: 600px) {
+    .social-layout {
+        display: block;
+    }
+
+    .sidebar {
+        border-left: none;
+        border-bottom: 1px solid #183B56;
+        padding: 15px;
+    }
+
+    .sidebar button {
+        display: inline-block;
+    }
+
+    #profile-screen,
+    #echo-screen,
+    #campaign-screen,
+    #quiz-screen {
+        padding: 18px;
+    }
+
+    .team-message {
+        width: 100%;
+        padding: 30px 20px;
+    }
+
+    .team-message h2 {
+        font-size: 24px;
+    }
+
+    .team-message h3 {
+        font-size: 18px;
+    }
+
+    .team-message p {
+        font-size: 15px;
+    }
+}

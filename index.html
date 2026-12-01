@@ -1,0 +1,131 @@
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حصانة الفكر</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="home-screen" class="screen active">
+        <header>
+            <h1>حصانة الفكر</h1>
+            <h2>فكّر أبعد من خلاصتك.</h2>
+            <p>اكتشف كيف تتشكل رؤيتك للعالم داخل المنصات الرقمية.</p>
+            <button id="start-btn">ابدأ التجربة</button>
+        </header>
+    </div>
+
+    <div id="platform-screen" class="screen">
+        <div class="social-layout">
+
+            <nav class="sidebar">
+                <h2>حصانة الفكر</h2>
+                <button id="home-btn">الرئيسية</button>
+                <button id="profile-btn">ملفي الشخصي</button>
+                <button id="accounts-btn">الحسابات</button>
+                <button id="echo-btn">فقاعة الصدى</button>
+                <button id="campaign-btn">تحليل المحتوى</button>
+                <button id="quiz-btn">الاختبار</button>
+
+                <button onclick="document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById('team-message-screen').classList.add('active');">
+                    رسالة من الفريق
+                </button>
+
+                <button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSfANw6kFbceJya11Kt3Wf72S67x8ZfcqarGSDNAaJxc4bvR9w/viewform', '_blank')">
+                    شاركنا رأيك
+                </button>
+            </nav>
+
+            <main class="feed">
+                <h2>الرئيسية</h2>
+
+                <div class="post-composer">
+                    <h3>ماذا يدور في ذهنك؟</h3>
+                    <textarea id="post-input" placeholder="شارك فكرة أو رأيًا..."></textarea>
+                    <button id="publish-btn">نشر</button>
+                </div>
+
+                <div id="posts"></div>
+            </main>
+
+            <aside class="suggestions">
+                <h3>من تتابع؟</h3>
+                <div id="accounts"></div>
+            </aside>
+
+        </div>
+    </div>
+
+    <div id="profile-screen" class="screen">
+        <button class="back-btn">العودة للخلاصة</button>
+        <h2>ملفي الشخصي</h2>
+        <div id="profile-content"></div>
+    </div>
+
+    <div id="echo-screen" class="screen">
+        <button class="back-btn">العودة للخلاصة</button>
+        <h2>فقاعة الصدى</h2>
+        <p>اكتشف كيف تؤثر تفاعلاتك في المحتوى الذي يظهر لك.</p>
+        <div id="echo-result"></div>
+    </div>
+
+    <div id="campaign-screen" class="screen">
+        <button class="back-btn">العودة للخلاصة</button>
+        <h2>محقق المحتوى الرقمي</h2>
+        <p>حلل المنشورات واكتشف مؤشرات النشاط الرقمي المنسق.</p>
+        <div id="campaign-posts"></div>
+        <div id="analysis-result"></div>
+    </div>
+
+    <div id="quiz-screen" class="screen">
+        <button class="back-btn">العودة للخلاصة</button>
+        <h2>اختبر حصانتك الفكرية</h2>
+        <div id="quiz-questions"></div>
+        <div id="quiz-result"></div>
+    </div>
+
+    <div id="team-message-screen" class="screen">
+        <button onclick="document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById('platform-screen').classList.add('active');">
+            العودة للخلاصة
+        </button>
+
+        <div class="team-message">
+            <h2>رسالة من الفريق </h2>
+
+            <h3>قبل ما تطلع، عندنا لك نصيحة</h3>
+
+            <p>
+                مو كل شيء تشوفه في منصات التواصل يعكس الحقيقة كاملة،
+                ومو كل معلومة منتشرة معناها إنها صحيحة.
+            </p>
+
+            <p>
+                خذ وقتك قبل ما تصدّق أي شيء أو تعيد نشره،
+                وابحث عن المصدر، واسمع أكثر من وجهة نظر.
+            </p>
+
+            <p>
+                ولا تخلي الخوارزمية تختار لك وش تشوف وتفكر فيه.
+                نوّع المحتوى اللي تتابعه، وخلك دائمًا منفتح
+                على أفكار مختلفة عن أفكارك.
+            </p>
+
+            <h3>
+                وفي النهاية، لا تصدّق كل شيء، ولا ترفض كل شيء..
+                تعلّم كيف تفكّر وتتحقق بنفسك.
+            </h3>
+
+            <p>
+                شكرًا لأنك كنت جزءًا من تجربتنا،
+                ونتمنى إنك تطلع منها بشيء يفيدك حتى بعد ما تقفل الموقع.
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
